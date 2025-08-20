@@ -4,6 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'firebase_options.dart';
 import 'Classes/Cores.dart';
 import 'Classes/Procedimentos.dart';
+import 'HomePage.dart';
 import 'ListarProcedimentos.dart';
 import 'FormProcedimentos.dart';
 
@@ -115,14 +116,11 @@ class MyApp extends StatelessWidget {
         ),
       ),
       themeMode: ThemeMode.system,
-      home: const ListaProcedimentosPage(),
+      home: const HomePage(isAdmin: true),
     );
   }
 }
 
-
-
-// Delegate para busca de procedimentos
 // Delegate para busca de procedimentos
 class ProcedimentosSearchDelegate extends SearchDelegate<String> {
   final ProcedimentosService _procedimentosService;
@@ -279,6 +277,14 @@ class ProcedimentoCard extends StatelessWidget {
         break;
       case 'Suporte':
         setorColor = Colors.purple;
+        setorIcon = Icons.headset_mic;
+        break;
+      case 'Aplicativo':
+        setorColor = Colors.yellow;
+        setorIcon = Icons.headset_mic;
+        break;
+      case 'Procedimentos':
+        setorColor = Colors.brown;
         setorIcon = Icons.headset_mic;
         break;
       default:
@@ -475,6 +481,14 @@ class DetalhesProcedimentoPage extends StatelessWidget {
         break;
       case 'Suporte':
         setorColor = Colors.purple;
+        setorIcon = Icons.headset_mic;
+        break;
+      case 'Aplicativo':
+        setorColor = Colors.yellow;
+        setorIcon = Icons.headset_mic;
+        break;
+      case 'Procedimentos':
+        setorColor = Colors.brown;
         setorIcon = Icons.headset_mic;
         break;
       default:
@@ -718,5 +732,3 @@ class DetalhesProcedimentoPage extends StatelessWidget {
     return '${data.day.toString().padLeft(2, '0')}/${data.month.toString().padLeft(2, '0')}/${data.year} às ${data.hour.toString().padLeft(2, '0')}:${data.minute.toString().padLeft(2, '0')}';
   }
 }
-
-

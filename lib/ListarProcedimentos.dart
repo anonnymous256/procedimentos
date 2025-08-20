@@ -9,7 +9,12 @@ import 'CalcularProporcional.dart'; // Importando a calculadora proporcional
 
 // Página de listagem de procedimentos
 class ListaProcedimentosPage extends StatefulWidget {
-  const ListaProcedimentosPage({super.key});
+  final bool isAdmin;
+
+  const ListaProcedimentosPage({
+    super.key,
+    this.isAdmin = false,
+  });
 
   @override
   State<ListaProcedimentosPage> createState() => _ListaProcedimentosPageState();
@@ -26,7 +31,10 @@ class _ListaProcedimentosPageState extends State<ListaProcedimentosPage> {
   @override
   void initState() {
     super.initState();
-    _verificarAdmin();
+    _isAdmin = widget.isAdmin;
+    if (!_isAdmin) {
+      _verificarAdmin();
+    }
   }
 
   Future<void> _verificarAdmin() async {
