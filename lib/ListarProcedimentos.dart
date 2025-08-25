@@ -6,6 +6,7 @@ import 'FormProcedimentos.dart';
 import 'main.dart';
 import 'CalcularAcordo.dart';
 import 'CalcularProporcional.dart'; // Importando a calculadora proporcional
+import 'DetalhesProcedimentos.dart';
 
 // Página de listagem de procedimentos
 class ListaProcedimentosPage extends StatefulWidget {

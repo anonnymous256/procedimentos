@@ -321,7 +321,7 @@ class _CalculadoraAcordoPageState extends State<CalculadoraAcordoPage> {
                         ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: List.generate(6, (index) => Text('${index + 1}x')),
+                          children: List.generate(6, (index) => SelectableText('${index + 1}x')),
                         ),
                       ],
                     ),
@@ -346,7 +346,7 @@ class _CalculadoraAcordoPageState extends State<CalculadoraAcordoPage> {
                           children: [
                             Icon(Icons.calculate, color: fibraColor),
                             const SizedBox(width: 8),
-                            Text(
+                            SelectableText(
                               'Resultados do Acordo',
                               style: textTheme.titleLarge?.copyWith(
                                 fontWeight: FontWeight.bold,
@@ -367,7 +367,7 @@ class _CalculadoraAcordoPageState extends State<CalculadoraAcordoPage> {
                         
                         // Detalhamento do cálculo
                         if (_valorMensal > 0) ...[
-                          Text(
+                          SelectableText(
                             _fibraSelecionada == 'JS e Bahia'
                                 ? 'Cálculo: R\$ ${_valorMensal.toStringAsFixed(2)} × 2 meses + R\$ ${_valorMensal.toStringAsFixed(2)} × (15/30 dias)'
                                 : _fibraSelecionada == 'JS Paramount'
@@ -474,7 +474,7 @@ class _CalculadoraAcordoPageState extends State<CalculadoraAcordoPage> {
               size: 32,
             ),
             const SizedBox(height: 8),
-            Text(
+            SelectableText(
               nome,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
@@ -482,7 +482,7 @@ class _CalculadoraAcordoPageState extends State<CalculadoraAcordoPage> {
               ),
             ),
             const SizedBox(height: 4),
-            Text(
+            SelectableText(
               descricao,
               style: TextStyle(
                 fontSize: 12,
@@ -514,7 +514,7 @@ class _CalculadoraAcordoPageState extends State<CalculadoraAcordoPage> {
           borderRadius: BorderRadius.circular(12),
         ),
       ),
-      child: Text(
+      child: SelectableText(
         '$percentual%',
         style: const TextStyle(
           fontWeight: FontWeight.bold,
@@ -527,14 +527,14 @@ class _CalculadoraAcordoPageState extends State<CalculadoraAcordoPage> {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Text(
+        SelectableText(
           label,
           style: TextStyle(
             fontSize: isLarge ? 18 : 16,
             fontWeight: isBold ? FontWeight.bold : FontWeight.normal,
           ),
         ),
-        Text(
+        SelectableText(
           value,
           style: TextStyle(
             fontSize: isLarge ? 20 : 16,
